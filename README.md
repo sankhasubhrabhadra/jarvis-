@@ -1,3 +1,11 @@
+# J.A.R.V.I.S. 2.0 — Personal AI Assistant
+
+> **Custom JARVIS 2.0 Build** on top of **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis)** — featuring continuous conversation mode, hybrid local wake word (`openWakeWord` + `faster-whisper`), low-latency streaming voice (ElevenLabs `eleven_flash_v2_5` + persistent Windows SAPI fallback), 24-tool LLM task planning, persistent Chrome automation (YouTube, Netflix, WhatsApp Web), SQLite long-term memory, and an Iron Man–inspired HUD (`/jarvis`).
+>
+> **[Full JARVIS 2.0 Setup, Architecture, Security & Benchmarks → `JARVIS-README.md`](JARVIS-README.md)**
+
+---
+
 <div align="center">
   <img alt="OpenJarvis" src="assets/OpenJarvis_Horizontal_Logo.png" width="400">
 
