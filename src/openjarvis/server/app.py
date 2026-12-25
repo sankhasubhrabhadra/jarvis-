@@ -482,6 +482,30 @@ def create_app(
     app.include_router(upload_router)
     app.include_router(research_router)
     app.include_router(analytics_router)
+    from openjarvis.jarvis_core import jarvis_core_router
+
+    app.include_router(jarvis_core_router)
+
+    @app.on_event("startup")
+    async def _start_wake_engine() -> None:
+        if os.environ.get("OPENJARVIS_DISABLE_WAKE") == "1":
+            return
+        try:
+            from openjarvis.jarvis_core.wake_engine import wake_manager
+
+            wake_manager.start()
+        except Exception as _exc:
+            logger.warning("Wake engine auto-start skipped: %s", _exc)
+
+    @app.on_event("shutdown")
+    async def _stop_wake_engine() -> None:
+        try:
+            from openjarvis.jarvis_core.wake_engine import wake_manager
+
+            wake_manager.stop()
+        except Exception:
+            pass
+
     include_all_routes(app)
 
     # Restore SendBlue channel bindings from database on startup

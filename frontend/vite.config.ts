@@ -76,7 +76,11 @@ export default defineConfig({
         ws: true,
       },
       '/health': apiTarget,
-      '/api': apiTarget,
+      '/api': {
+        target: apiTarget,
+        changeOrigin: true,
+        ws: true,
+      },
     },
   },
 });
