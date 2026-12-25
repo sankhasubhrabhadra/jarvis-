@@ -19,7 +19,10 @@ import sys
 import urllib.parse
 from typing import Any
 
-import psutil
+try:
+    import psutil
+except ImportError:
+    psutil = None  # type: ignore[assignment]
 
 from openjarvis.jarvis_core.config import (
     ALLOWED_TERMINAL_COMMANDS,

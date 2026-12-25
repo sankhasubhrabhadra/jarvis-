@@ -26,7 +26,10 @@ from collections import OrderedDict
 from typing import Any
 
 import httpx
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np = None  # type: ignore[assignment]
 
 from openjarvis.jarvis_core.config import OJ_DIR, get_secret, load_settings
 

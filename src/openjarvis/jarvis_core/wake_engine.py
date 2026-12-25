@@ -33,9 +33,18 @@ import time
 import traceback
 from typing import Any
 
-import numpy as np
-import sounddevice as sd
-import soundfile as sf
+try:
+    import numpy as np
+except ImportError:
+    np = None  # type: ignore[assignment]
+try:
+    import sounddevice as sd
+except (ImportError, OSError):
+    sd = None  # type: ignore[assignment]
+try:
+    import soundfile as sf
+except (ImportError, OSError):
+    sf = None  # type: ignore[assignment]
 
 from openjarvis.jarvis_core import ai_brain, memory_db, task_engine, voice
 from openjarvis.jarvis_core.config import OJ_DIR, load_settings, save_settings
@@ -92,6 +101,8 @@ def _wlog(msg: str) -> None:
 
 
 def list_input_mics() -> list[dict[str, Any]]:
+    if sd is None:
+        return []
     apis = sd.query_hostapis()
     devs = sd.query_devices()
     items: list[dict[str, Any]] = []
@@ -514,6 +525,9 @@ class WakeWordManager:
     # Single-microphone main loop & continuous conversation FSM
     # ------------------------------------------------------------------
     def _run_loop(self) -> None:
+        if sd is None or sf is None or np is None:
+            self._set_state("ERROR", error="Audio libraries (numpy/sounddevice/soundfile) are not installed.")
+            return
         try:
             import comtypes
             comtypes.CoInitialize()

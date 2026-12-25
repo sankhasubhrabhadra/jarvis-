@@ -16,7 +16,10 @@ import pathlib
 from typing import Any
 
 import httpx
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None  # type: ignore[assignment]
 
 from openjarvis.jarvis_core.config import SCREENSHOT_DIR, load_settings
 from openjarvis.jarvis_core.memory_db import log_activity

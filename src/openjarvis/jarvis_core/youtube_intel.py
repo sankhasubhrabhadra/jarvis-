@@ -8,7 +8,10 @@ from __future__ import annotations
 
 from typing import Any
 
-import yt_dlp
+try:
+    import yt_dlp
+except ImportError:
+    yt_dlp = None  # type: ignore[assignment]
 
 
 def _ydl_opts(extract_flat: bool = True, playlistend: int | None = None) -> dict[str, Any]:
@@ -43,6 +46,8 @@ def _norm_entry(entry: dict[str, Any]) -> dict[str, Any]:
 
 def search_videos(query: str, max_results: int = 5) -> dict[str, Any]:
     """Search YouTube videos by query using yt-dlp."""
+    if yt_dlp is None:
+        return {"ok": False, "videos": [], "error": "yt-dlp is not installed."}
     q = (query or "").strip()
     if not q:
         return {"ok": False, "videos": [], "error": "Empty YouTube search query."}
@@ -59,6 +64,8 @@ def search_videos(query: str, max_results: int = 5) -> dict[str, Any]:
 
 def find_latest_video(creator: str) -> dict[str, Any]:
     """Resolve a creator's YouTube channel and return their truly newest uploaded video."""
+    if yt_dlp is None:
+        return {"ok": False, "error": "yt-dlp is not installed."}
     name = (creator or "").strip()
     if not name:
         return {"ok": False, "error": "Missing creator name."}
